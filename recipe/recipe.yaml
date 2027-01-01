@@ -1,17 +1,16 @@
 context:
-  name: fastnumbers
-  version: "5.2.0"
+  version: "5.3.0"
 
 package:
-  name: ${{ name|lower }}
+  name: fastnumbers
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: 07266a2fca9e08eeb5a6c70be4c8db3637db9b930ea5198facbbb9b0b31d4d03
+  url: https://pypi.org/packages/source/f/fastnumbers/fastnumbers-${{ version }}.tar.gz
+  sha256: 813469a9739148ff6cec4f20934c4d8e0004d4c4b3f09a520cc44e585e0f923c
 
 build:
-  number: 1
+  number: 0
   skip: "python_impl == 'pypy'"
   script: python -m pip install . -vv
 
@@ -27,8 +26,8 @@ requirements:
   host:
     - python
     - pip
-    - setuptools
-    - wheel
+    - setuptools >=64
+    - setuptools-scm >=8.0
   run:
     - python
 
